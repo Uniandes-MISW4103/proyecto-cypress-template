@@ -1,5 +1,5 @@
 // Example on an external demo (not the application under test): registration and login with the
-// administrator credentials of the repository's .env.
+// administrator credentials of the repository's .env.sesion.
 const DEMO_URL = "https://angular-6-registration-login-example.stackblitz.io";
 const [firstName, ...lastName] = Cypress.expose("ABP_ADMIN_NAME").split(" ");
 const username = Cypress.expose("ABP_ADMIN_EMAIL");
