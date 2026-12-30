@@ -48,7 +48,7 @@ instalado, ejecuten desde la carpeta del módulo, por ejemplo `npx cypress run -
 misw-4103-cypress/
 ├── .nvmrc
 ├── package.json
-├── abp.cjs                    # lee la configuración de la aplicación bajo pruebas (.env)
+├── abp.cjs                    # lee la configuración de la aplicación bajo pruebas (.env y .env.sesion)
 ├── cypress.config.js          # configuración de Cypress
 └── cypress/
     ├── e2e/tutorial.cy.js     # ejemplo incluido
@@ -60,9 +60,9 @@ Las capturas de pantalla de pruebas fallidas quedan en `cypress/screenshots/` (e
 
 ## Configuración
 
-La URL y el administrador de la aplicación bajo pruebas (ABP) están en el archivo `.env` de la raíz
-del repositorio, el mismo que usa `npm run abp:up` para desplegar Ghost. No los copien en el módulo:
-`abp.cjs` lee ese archivo y `cypress.config.js` los usa así:
+La URL de la aplicación bajo pruebas (ABP) está en el archivo `.env` de la raíz del repositorio, y
+su administrador, en `.env.sesion`, los mismos que usa `npm run abp:up` para desplegar Ghost. No los
+copien en el módulo: `abp.cjs` lee esos archivos y `cypress.config.js` los usa así:
 
 - `e2e.baseUrl` es `ABP_URL`: `cy.visit("/ghost/")` abre la ABP.
 - Las pruebas leen las variables con `Cypress.expose`:
@@ -74,8 +74,10 @@ del repositorio, el mismo que usa `npm run abp:up` para desplegar Ghost. No los 
 
 Las variables disponibles son `ABP_URL`, `ABP_RC_URL` (la versión de Ghost para regresión visual),
 `ABP_ADMIN_NAME`, `ABP_ADMIN_EMAIL` y `ABP_ADMIN_PASSWORD`. Una variable de entorno con el mismo
-nombre tiene prioridad sobre el `.env`. Fuera de un repositorio del proyecto (sin `.env`) se usan los
-valores por defecto de `abp.cjs`.
+nombre tiene prioridad sobre esos archivos. Fuera de un repositorio del proyecto (sin `.env` ni
+`.env.sesion`) se usan los valores por defecto de `abp.cjs`. Las llaves propias del equipo (por
+ejemplo, `DIN_KEY` y `ALE_SEED`, de la generación de datos) van en `.env.secrets`, en la raíz del
+repositorio: no se versiona, y `abp.cjs` lo carga en las variables de entorno si existe.
 
 > [!IMPORTANT]
 > Cypress verifica al iniciar que `baseUrl` responde: levanten la ABP (`npm run abp:up` desde la
@@ -88,10 +90,10 @@ Otras opciones disponibles (tiempos de espera, _viewport_, video) están en la
 
 `cypress/e2e/tutorial.cy.js` prueba el demo
 [angular-6-registration-login-example](https://angular-6-registration-login-example.stackblitz.io)
-alojado en StackBlitz, no la ABP: muestra cómo usar las credenciales del `.env` sin resolver las
-pruebas del proyecto. Antes de cada prueba visita la página de registro del demo (con su URL
-completa) y hace clic en el botón con el que StackBlitz inicia el proyecto (espera hasta 30 s, porque
-StackBlitz primero muestra "Starting dev server"). Las pruebas verifican:
+alojado en StackBlitz, no la ABP: muestra cómo usar las credenciales de `.env.sesion` sin resolver
+las pruebas del proyecto. Antes de cada prueba visita la página de registro del demo (con su URL
+completa) y hace clic en el botón con el que StackBlitz inicia el proyecto (espera hasta 30 s,
+porque StackBlitz primero muestra "Starting dev server"). Las pruebas verifican:
 
 1. La navegación entre registro e inicio de sesión (`/login` ↔ `/register`).
 2. Que enviar el formulario vacío muestra los 4 mensajes de validación.
